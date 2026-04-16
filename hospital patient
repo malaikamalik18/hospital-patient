@@ -1,0 +1,26 @@
+CREATE TABLE Patients (
+    PatientID INT PRIMARY KEY,
+    Name VARCHAR(50),
+    Phone VARCHAR(15),
+    Status VARCHAR(20)
+);
+
+-- Step 2: Insert sample data into Patients table
+INSERT INTO Patients (PatientID, Name, Phone, Status)
+VALUES
+    (45, 'Ali', '03001234567', 'Admitted'),
+    (46, 'Sara', '03007654321', 'Admitted'),
+    (47, 'Ahmed', '03009876543', 'Discharged');
+
+-- Step 3: Check Ali's current status
+SELECT * FROM Patients
+WHERE PatientID = 45 AND Name = 'Ali';
+
+-- Step 4: Update Ali's status safely
+UPDATE Patients
+SET Status = 'Discharged'
+WHERE PatientID = 45 AND Name = 'Ali';
+
+-- Step 5: Verify the update
+SELECT * FROM Patients
+WHERE PatientID = 45 AND Name = 'Ali';
